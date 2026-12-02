@@ -265,13 +265,13 @@ class UseDeclarationSniff implements Sniff
 
 
     /**
-     * Check if this use statement is part of the namespace block.
+     * Check whether the sniff should ignore this `use` keyword.
      *
      * @param \PHP_CodeSniffer\Files\File $phpcsFile The file being scanned.
      * @param int                         $stackPtr  The position of the current token in
      *                                               the stack passed in $tokens.
      *
-     * @return bool
+     * @return bool True if the `use` keyword should be ignored, false otherwise.
      */
     private function shouldIgnoreUse(File $phpcsFile, int $stackPtr)
     {
