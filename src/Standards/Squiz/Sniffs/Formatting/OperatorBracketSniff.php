@@ -83,16 +83,14 @@ class OperatorBracketSniff implements Sniff
         if ($previousToken !== false) {
             // A list of tokens that indicate that the token is not
             // part of an arithmetic operation.
-            $invalidTokens = [
-                T_COMMA               => true,
-                T_COLON               => true,
-                T_OPEN_PARENTHESIS    => true,
-                T_OPEN_SQUARE_BRACKET => true,
-                T_OPEN_CURLY_BRACKET  => true,
-                T_OPEN_SHORT_ARRAY    => true,
-                T_CASE                => true,
-                T_EXIT                => true,
-                T_MATCH_ARROW         => true,
+            $invalidTokens  = Tokens::BLOCK_OPENERS;
+            $invalidTokens += [
+                T_COMMA            => T_COMMA,
+                T_COLON            => T_COLON,
+                T_OPEN_SHORT_ARRAY => T_OPEN_SHORT_ARRAY,
+                T_CASE             => T_CASE,
+                T_EXIT             => T_EXIT,
+                T_MATCH_ARROW      => T_MATCH_ARROW,
             ];
 
             if (isset($invalidTokens[$tokens[$previousToken]['code']]) === true) {

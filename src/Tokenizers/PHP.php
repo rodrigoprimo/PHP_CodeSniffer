@@ -3274,12 +3274,10 @@ class PHP extends Tokenizer
                     }
                 } else {
                     // Retokenize the double arrows for match expression cases to `T_MATCH_ARROW`.
-                    $searchFor  = [
-                        T_OPEN_CURLY_BRACKET  => T_OPEN_CURLY_BRACKET,
-                        T_OPEN_SQUARE_BRACKET => T_OPEN_SQUARE_BRACKET,
-                        T_OPEN_PARENTHESIS    => T_OPEN_PARENTHESIS,
-                        T_OPEN_SHORT_ARRAY    => T_OPEN_SHORT_ARRAY,
-                        T_DOUBLE_ARROW        => T_DOUBLE_ARROW,
+                    $searchFor  = Tokens::BLOCK_OPENERS;
+                    $searchFor += [
+                        T_OPEN_SHORT_ARRAY => T_OPEN_SHORT_ARRAY,
+                        T_DOUBLE_ARROW     => T_DOUBLE_ARROW,
                     ];
                     $searchFor += Tokens::SCOPE_OPENERS;
 
