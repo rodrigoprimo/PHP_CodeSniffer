@@ -1747,10 +1747,7 @@ class PHP extends Tokenizer
                             continue;
                         }
 
-                        if ($tokenType === T_STRING
-                            || $tokenType === T_NAME_FULLY_QUALIFIED
-                            || $tokenType === T_NAME_RELATIVE
-                            || $tokenType === T_NAME_QUALIFIED
+                        if (isset(Tokens::NAME_TOKENS[$tokenType]) === true
                             || $tokenType === T_ARRAY
                             || $tokenType === T_NAMESPACE
                             || $tokenType === T_NS_SEPARATOR
