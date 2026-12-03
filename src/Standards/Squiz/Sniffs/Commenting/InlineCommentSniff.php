@@ -73,15 +73,12 @@ class InlineCommentSniff implements Sniff
 
             $ignore  = Tokens::NAMED_OO_SCOPES;
             $ignore += Tokens::METHOD_MODIFIERS;
+            $ignore += Tokens::INCLUDE_TOKENS;
             $ignore += [
-                T_FUNCTION     => T_FUNCTION,
-                T_CLOSURE      => T_CLOSURE,
-                T_READONLY     => T_READONLY,
-                T_CONST        => T_CONST,
-                T_INCLUDE      => T_INCLUDE,
-                T_INCLUDE_ONCE => T_INCLUDE_ONCE,
-                T_REQUIRE      => T_REQUIRE,
-                T_REQUIRE_ONCE => T_REQUIRE_ONCE,
+                T_FUNCTION => T_FUNCTION,
+                T_CLOSURE  => T_CLOSURE,
+                T_READONLY => T_READONLY,
+                T_CONST    => T_CONST,
             ];
 
             if (in_array($tokens[$nextToken]['code'], $ignore, true) === true) {

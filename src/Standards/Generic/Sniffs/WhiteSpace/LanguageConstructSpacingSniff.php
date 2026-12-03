@@ -26,22 +26,21 @@ class LanguageConstructSpacingSniff implements Sniff
      */
     public function register()
     {
-        return [
-            T_ECHO,
-            T_PRINT,
-            T_RETURN,
-            T_INCLUDE,
-            T_INCLUDE_ONCE,
-            T_REQUIRE,
-            T_REQUIRE_ONCE,
-            T_NEW,
-            T_YIELD,
-            T_YIELD_FROM,
-            T_THROW,
-            T_NAMESPACE,
-            T_USE,
-            T_GOTO,
+        $targets  = Tokens::INCLUDE_TOKENS;
+        $targets += [
+            T_ECHO       => T_ECHO,
+            T_PRINT      => T_PRINT,
+            T_RETURN     => T_RETURN,
+            T_NEW        => T_NEW,
+            T_YIELD      => T_YIELD,
+            T_YIELD_FROM => T_YIELD_FROM,
+            T_THROW      => T_THROW,
+            T_NAMESPACE  => T_NAMESPACE,
+            T_USE        => T_USE,
+            T_GOTO       => T_GOTO,
         ];
+
+        return $targets;
     }
 
 

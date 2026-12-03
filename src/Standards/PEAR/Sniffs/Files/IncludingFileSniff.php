@@ -27,12 +27,7 @@ class IncludingFileSniff implements Sniff
      */
     public function register()
     {
-        return [
-            T_INCLUDE_ONCE,
-            T_REQUIRE_ONCE,
-            T_REQUIRE,
-            T_INCLUDE,
-        ];
+        return Tokens::INCLUDE_TOKENS;
     }
 
 
