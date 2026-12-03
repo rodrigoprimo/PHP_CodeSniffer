@@ -1697,13 +1697,8 @@ class File
         }
 
         if ($this->tokens[$stackPtr]['code'] === T_FUNCTION) {
-            $valid = [
-                T_PUBLIC     => T_PUBLIC,
-                T_PRIVATE    => T_PRIVATE,
-                T_PROTECTED  => T_PROTECTED,
-                T_STATIC     => T_STATIC,
-                T_FINAL      => T_FINAL,
-                T_ABSTRACT   => T_ABSTRACT,
+            $valid  = Tokens::METHOD_MODIFIERS;
+            $valid += [
                 T_WHITESPACE => T_WHITESPACE,
                 T_COMMENT    => T_COMMENT,
             ];

@@ -95,15 +95,10 @@ class FileCommentSniff implements Sniff
         }
 
         $ignore  = Tokens::NAMED_OO_SCOPES;
+        $ignore += Tokens::METHOD_MODIFIERS;
         $ignore += [
             T_FUNCTION     => T_FUNCTION,
             T_CLOSURE      => T_CLOSURE,
-            T_PUBLIC       => T_PUBLIC,
-            T_PRIVATE      => T_PRIVATE,
-            T_PROTECTED    => T_PROTECTED,
-            T_FINAL        => T_FINAL,
-            T_STATIC       => T_STATIC,
-            T_ABSTRACT     => T_ABSTRACT,
             T_READONLY     => T_READONLY,
             T_CONST        => T_CONST,
             T_INCLUDE      => T_INCLUDE,
