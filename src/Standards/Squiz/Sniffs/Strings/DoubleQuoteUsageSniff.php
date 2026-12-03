@@ -12,6 +12,7 @@ namespace PHP_CodeSniffer\Standards\Squiz\Sniffs\Strings;
 
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
+use PHP_CodeSniffer\Util\Tokens;
 
 class DoubleQuoteUsageSniff implements Sniff
 {
@@ -50,10 +51,7 @@ class DoubleQuoteUsageSniff implements Sniff
      */
     public function register()
     {
-        return [
-            T_CONSTANT_ENCAPSED_STRING,
-            T_DOUBLE_QUOTED_STRING,
-        ];
+        return Tokens::STRING_TOKENS;
     }
 
 

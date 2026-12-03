@@ -256,8 +256,6 @@ class OperatorBracketSniff implements Sniff
             T_VARIABLE                 => true,
             T_LNUMBER                  => true,
             T_DNUMBER                  => true,
-            T_CONSTANT_ENCAPSED_STRING => true,
-            T_DOUBLE_QUOTED_STRING     => true,
             T_WHITESPACE               => true,
             T_SELF                     => true,
             T_STATIC                   => true,
@@ -275,6 +273,7 @@ class OperatorBracketSniff implements Sniff
             if (isset(Tokens::EMPTY_TOKENS[$tokens[$before]['code']]) === true
                 || isset(Tokens::OPERATORS[$tokens[$before]['code']]) === true
                 || isset(Tokens::CAST_TOKENS[$tokens[$before]['code']]) === true
+                || isset(Tokens::STRING_TOKENS[$tokens[$before]['code']]) === true
                 || isset(Tokens::NAME_TOKENS[$tokens[$before]['code']]) === true
                 || isset($allowed[$tokens[$before]['code']]) === true
             ) {
@@ -315,6 +314,7 @@ class OperatorBracketSniff implements Sniff
             if (isset(Tokens::EMPTY_TOKENS[$tokens[$after]['code']]) === true
                 || isset(Tokens::OPERATORS[$tokens[$after]['code']]) === true
                 || isset(Tokens::CAST_TOKENS[$tokens[$after]['code']]) === true
+                || isset(Tokens::STRING_TOKENS[$tokens[$after]['code']]) === true
                 || isset(Tokens::NAME_TOKENS[$tokens[$after]['code']]) === true
                 || isset($allowed[$tokens[$after]['code']]) === true
             ) {

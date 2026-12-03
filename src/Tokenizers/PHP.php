@@ -3172,6 +3172,7 @@ class PHP extends Tokenizer
                 // it is the start of an array being defined using the short syntax.
                 $isShortArray = false;
                 $allowed      = Tokens::NAME_TOKENS;
+                $allowed     += Tokens::STRING_TOKENS;
                 $allowed     += [
                     T_CLOSE_SQUARE_BRACKET     => T_CLOSE_SQUARE_BRACKET,
                     T_CLOSE_CURLY_BRACKET      => T_CLOSE_CURLY_BRACKET,
@@ -3179,8 +3180,6 @@ class PHP extends Tokenizer
                     T_VARIABLE                 => T_VARIABLE,
                     T_OBJECT_OPERATOR          => T_OBJECT_OPERATOR,
                     T_NULLSAFE_OBJECT_OPERATOR => T_NULLSAFE_OBJECT_OPERATOR,
-                    T_CONSTANT_ENCAPSED_STRING => T_CONSTANT_ENCAPSED_STRING,
-                    T_DOUBLE_QUOTED_STRING     => T_DOUBLE_QUOTED_STRING,
                 ];
                 $allowed     += Tokens::MAGIC_CONSTANTS;
 

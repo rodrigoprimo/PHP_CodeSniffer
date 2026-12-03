@@ -963,9 +963,7 @@ class ScopeIndentSniff implements Sniff
 
             // Completely skip multi-line strings as the indent is a part of the
             // content itself.
-            if ($tokens[$i]['code'] === T_CONSTANT_ENCAPSED_STRING
-                || $tokens[$i]['code'] === T_DOUBLE_QUOTED_STRING
-            ) {
+            if (isset(Tokens::STRING_TOKENS[$tokens[$i]['code']]) === true) {
                 $nextNonTextString = $phpcsFile->findNext($tokens[$i]['code'], ($i + 1), null, true);
                 if ($nextNonTextString !== false) {
                     $i = ($nextNonTextString - 1);
